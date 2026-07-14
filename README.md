@@ -1,31 +1,55 @@
-Bank Management System (OOP, SQLite)
+Bank Management System (OOP + SQLite)
 
-This is a minimal Python bank management system implemented with OOP and SQLite.
+Concept: Object-Oriented Design with Persistent Storage (OOP + SQLite)
+
+Overview
+
+This is a concise, demo-quality bank management system implemented in Python using object-oriented design and SQLite for persistence. It provides a simple CLI and a polished tkinter GUI for creating accounts, processing deposits/withdrawals, and managing loans.
 
 Quick start
 
 1. Ensure Python 3.10+ is installed.
-2. Run the CLI:
+2. Launch the GUI (recommended for demos):
+
+```bash
+python main_ui.py
+```
+
+Or run the CLI:
 
 ```bash
 python main.py
 ```
 
-Features
+Key features
 
-- Create accounts
-- Deposit and withdraw
-- Apply for loans (home, car) with optional car subsidy
-- Persistent storage in `bank.db`
+- Create and view accounts
+- Deposit and withdraw funds
+- Apply for loans (home/car) with optional car subsidy
+- Automatic monthly loan payment processing (debited from account, allows overdraft)
+- Manual loan payments at any time
+- Simple persistence in `bank.db` (SQLite) — no external DB required
 
-Modules
+Files / modules
 
-- `database.py` - SQLite wrapper and schema
-- `account.py` - `Account` and `AccountManager`
-- `deposit.py` / `withdraw.py` - operations
-- `loan.py` - `LoanManager`
-- `main.py` - interactive CLI
+- `database.py` — lightweight SQLite wrapper and schema initialization
+- `account.py` — `Account` dataclass and `AccountManager` for account operations
+- `deposit.py`, `withdraw.py` — simple operation helpers
+- `loan.py` — `LoanManager` with loan application, payments, and monthly processing
+- `main.py` — terminal-based CLI
+- `main_ui.py` — polished tkinter GUI (preferred for demos)
 
-Notes
+Notes for demos
 
-No external packages are required; SQLite is used for persistence. The database file `bank.db` will be created in the project folder on first run.
+- The GUI is designed for presentation: navigation buttons, clear pages, and styled tables.
+- For safety, this demo allows overdraft when auto-charging loans so you can demonstrate behavior; adapt rules to your business logic as needed.
+
+Next steps (suggested)
+
+- Add input validation and unit tests
+- Add scheduled background job for automated monthly processing
+- Brand the GUI with logos and custom colors for presentations
+
+License
+
+This repository is a demo; adapt and reuse as desired.
