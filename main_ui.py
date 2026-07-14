@@ -148,10 +148,20 @@ class CreateAccountPage(ttk.Frame):
             messagebox.showerror('Error', 'Name required')
             return
         acc = self.app.am.create_account(n, init)
-        messagebox.showinfo('Created', f'Account {acc.id} created')
+        # Show a focused modal with only the created account details
+        dlg = tk.Toplevel(self)
+        dlg.title('Account Created')
+        dlg.transient(self)
+        dlg.grab_set()
+        ttk.Label(dlg, text='Account Created', style='Header.TLabel').pack(pady=8, padx=12)
+        info = f"ID: {acc.id}\nName: {acc.name}\nBalance: {acc.balance:.2f}\nCreated: {acc.created_at}"
+        ttk.Label(dlg, text=info, style='SubHeader.TLabel', justify=tk.LEFT).pack(padx=12, pady=8)
+        btns = ttk.Frame(dlg)
+        btns.pack(pady=8)
+        ttk.Button(btns, text='Close', command=dlg.destroy).pack(side=tk.LEFT, padx=6)
+        ttk.Button(btns, text='View All Accounts', command=lambda: (dlg.destroy(), self.app.show_frame('accounts'))).pack(side=tk.LEFT, padx=6)
         self.name.delete(0, tk.END)
         self.initial.delete(0, tk.END)
-        self.app.show_frame('accounts')
 
 
 class AccountsPage(ttk.Frame):
